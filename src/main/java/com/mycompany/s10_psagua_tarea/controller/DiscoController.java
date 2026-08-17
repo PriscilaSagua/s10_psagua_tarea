@@ -17,49 +17,43 @@ import org.springframework.web.bind.annotation.*;
 @Controller
 @RequestMapping("/discos")
 public class DiscoController {
-    
-@Autowired
-    private DiscosRepository discosRepository;
+
+    @Autowired
+    private DiscosRepository discoRepository;
 
     @Autowired
     private ArtistaRepository artistaRepository;
 
-    // READ: Listar catálogo
     @GetMapping
     public String listarDiscos(Model model) {
-        model.addAttribute("discos", discosRepository.findAll());
+        model.addAttribute("discos", discoRepository.findAll());
         return "discos/lista";
     }
 
-    // CREATE: Mostrar formulario de nuevo disco
     @GetMapping("/nuevo")
-    public String mostrarFormularioNuevo(Model model) {
+    public String mostrarFormulario(Model model) {
         model.addAttribute("disco", new Discos());
         model.addAttribute("artistas", artistaRepository.findAll());
         return "discos/formulario";
     }
 
-    // CREATE / UPDATE: Guardar datos en la BD
     @PostMapping("/guardar")
-    public String guardarDisco(@ModelAttribute("disco") Discos disco) {
-        discosRepository.save(disco);
+    public String guardarDisco(@ModelAttribute Discos disco) {
+        discoRepository.save(disco);
         return "redirect:/discos";
     }
 
-    // UPDATE: Cargar formulario con datos existentes
     @GetMapping("/editar/{id}")
     public String mostrarFormularioEditar(@PathVariable("id") Long id, Model model) {
-        Discos disco = discosRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("ID inválido: " + id));
+        Discos disco = discoRepository.findById(id).orElse(null);
         model.addAttribute("disco", disco);
         model.addAttribute("artistas", artistaRepository.findAll());
         return "discos/formulario";
     }
 
-    // DELETE: Eliminar un registro
     @GetMapping("/eliminar/{id}")
     public String eliminarDisco(@PathVariable("id") Long id) {
-        discosRepository.deleteById(id);
+        discoRepository.deleteById(id);
         return "redirect:/discos";
     }
 }
