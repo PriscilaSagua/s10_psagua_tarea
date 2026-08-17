@@ -1,0 +1,6 @@
+com/mycompany/s10_psagua_tarea/repository/ArtistaRepository.class
+com/mycompany/s10_psagua_tarea/S10_psagua_tarea.class
+com/mycompany/s10_psagua_tarea/model/Artista.class
+com/mycompany/s10_psagua_tarea/model/Discos.class
+com/mycompany/s10_psagua_tarea/controller/DiscoController.class
+com/mycompany/s10_psagua_tarea/repository/DiscosRepository.class
