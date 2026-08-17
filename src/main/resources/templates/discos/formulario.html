@@ -1,15 +1,61 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
-<html>
-    <head>
-        <title>TODO supply a title</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
-    <body>
-        <div>TODO write content</div>
-    </body>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Disco</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h3 class="mb-4" th:text="${disco.id != null} ? 'Editar Disco' : 'Nuevo Disco'"></h3>
+            
+            <form th:action="@{/discos/guardar}" th:object="${disco}" method="post">
+                <input type="hidden" th:field="*{id}" />
+
+                <div class="mb-3">
+                    <label class="form-label">Título</label>
+                    <input type="text" class="form-control" th:field="*{titulo}" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Año de Lanzamiento</label>
+                    <input type="number" class="form-control" th:field="*{anioLanzamiento}" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Formato</label>
+                    <select class="form-select" th:field="*{formato}">
+                        <option value="Vinilo">Vinilo</option>
+                        <option value="CD">CD</option>
+                        <option value="Cassette">Cassette</option>
+                        <option value="Digital">Digital</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Precio</label>
+                    <input type="number" step="0.01" class="form-control" th:field="*{precio}" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Stock</label>
+                    <input type="number" class="form-control" th:field="*{stock}" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Artista</label>
+                    <select class="form-select" th:field="*{artista.id}" required>
+                        <option th:each="art : ${artistas}" th:value="${art.id}" th:text="${art.nombre}"></option>
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a th:href="@{/discos}" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
 </html>
